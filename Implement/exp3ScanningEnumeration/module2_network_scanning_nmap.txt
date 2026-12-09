@@ -1,0 +1,109 @@
+ NETWORK SCANNING USING NMAP
+
+
+AIM:
+Nmap use karke poore network ya specific hosts ko scan karna — live hosts
+pata lagana (Ping/Host scan), DNS names check karna, Operating System (OS)
+detect karna, aur aggressive / traceroute scans perform karna.
+
+
+
+- APNE NETWORK KA IP RANGE KAISE PATA LAGAYEIN?
+
+     ipconfig
+
+
+ - NETWORK SCANNING
+
+Open Command Prompt as **Administrator** 
+
+
+--- 1. Ping Scan (Live Hosts Pata Lagana) ---
+Manual Syntax:
+  nmap -sP <ip_address>
+  (Note: Naye Nmap versions me `-sP` aur `-sn` dono same kaam karte hain;
+   `-sP` abhi bhi kaam karta hai.)
+
+Commands to run:
+  nmap -sP www.techpanda.org
+  (Ya apne local network ke liye: nmap -sP 192.168.1.0/24)
+
+Kya hota hai: Nmap bina port scan kiye sirf check karta hai ki kaunse
+hosts/IPs online (UP) hain aur unka latency/rDNS dikhata hai.
+
+--- 2. Host Scan (ARP Request se Network ke Devices Dekhna) ---
+Manual Syntax:
+  nmap -sP <target IP range>
+
+Commands to run:
+  - Apne Wi-Fi / LAN ke saare devices dekhne ke liye:
+      nmap -sP 192.168.1.0/24
+    (Apne `ipconfig` wale subnet ke hisaab se `192.168.x.0/24` daalna!)
+  - Ya manual screenshot wale IP par:
+      nmap -sP 72.52.251.71
+
+Kya hota hai: Local network par Nmap ARP packets bhejta hai aur har connected
+device (phone, laptop, router) ka IP + MAC address + vendor name dikha deta hai!
+Isse suspicious/unknown devices pakde ja sakte hain.
+
+--- 3. List Scan / DNS Query on Specific Host ---
+IMPORTANT TYPO FIX FROM MANUAL:
+Manual me galti se `namp -sL` print hua hai. Sahi command `nmap -sL` hai!
+
+Manual Syntax:
+  nmap -sL <IP address>
+
+Commands to run:
+  nmap -sL 72.52.251.71
+  (Ya apne local range ke liye: nmap -sL 192.168.1.1-10)
+
+Kya hota hai: Ye target ko koi packet nahi bhejta, sirf reverse DNS lookup
+karke us IP se jude domain/hostnames dikhata hai (e.g., `host.moneyboats.com`).
+
+--- 4. OS Scan (Operating System Detection) ---
+Manual Syntax:
+  nmap -O <target IP>
+  (Capital letter `O` hai, zero `0` nahi!)
+
+Command to run (Admin CMD me):
+  nmap -O scanme.nmap.org
+  (Ya apne router/PC par: nmap -O 127.0.0.1  ya  nmap -O 192.168.1.1)
+
+Kya hota hai: Nmap TCP/IP stack fingerprinting use karke batata hai ki
+target machine par kaunsa OS chal raha hai (jaise Linux, Windows 10/11,
+Router firmware, etc.) aur network distance kitne hops ka hai.
+
+
+
+
+
+--- Option 1: Scan IP Addresses from a Text File (`-iL`) ---
+Step A: Ek text file banao (jaise `targets.txt`) jisme har line par ek
+        IP ya domain likho:
+          127.0.0.1
+          scanme.nmap.org
+        Isse current folder me save karo (e.g. `C:\Users\Chirag\Desktop\eh\targets.txt`).
+Step B: CMD me wo folder kholo (`cd C:\Users\Chirag\Desktop\eh`) aur run karo:
+          nmap -iL targets.txt
+
+--- Option 2: Aggressive Scanning (`-A`) ---
+Command:
+  nmap -A scanme.nmap.org
+  (Ya: nmap -A 127.0.0.1)
+
+Kya karta hai: `-A` ek saath OS detection (`-O`), Version detection (`-sV`),
+Script scanning (`-sC`), aur Traceroute (`--traceroute`) sab chala deta hai!
+
+--- Option 3: Traceroute using Nmap (`--traceroute`) ---
+IMPORTANT TYPO FIX FROM MANUAL:
+Manual me `- - traceroute` (space ke saath) likha hai. Sahi flag bina space
+ke `--traceroute` hai!
+
+Command:
+  nmap --traceroute scanme.nmap.org
+  (Ya: nmap --traceroute google.com)
+
+Kya karta hai: Aapke PC se target server tak packet kin-kin routers (hops)
+se hokar ja raha hai, uska poora rasta aur har hop ka time dikhata hai.
+
+

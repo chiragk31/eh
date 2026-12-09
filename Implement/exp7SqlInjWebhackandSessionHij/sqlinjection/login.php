@@ -1,0 +1,43 @@
+<?php
+session_start();
+$message = "";
+
+if (count($_POST) > 0) {
+    // Change 3306 if your XAMPP MySQL runs on another port
+    $con = mysqli_connect('127.0.0.1:3306', 'root', '', 'studusers') or die('Unable To connect');
+
+    // Vulnerable SQL query (for SQL Injection demo)
+    $sql = "SELECT * FROM login_user WHERE user_name='" . $_POST["user_name"] . "' and password = '" . $_POST["password"] . "'";
+    $result = mysqli_query($con, $sql);
+    $row = mysqli_fetch_array($result);
+
+    if (is_array($row)) {
+        $_SESSION["id"] = $row['id'];
+        $_SESSION["name"] = $row['name'];
+    } else {
+        $message = "Invalid Username or Password!";
+    }
+}
+
+if (isset($_SESSION["id"])) {
+    header("Location:index.php");
+    exit();
+}
+?>
+<html>
+<head>
+    <title>User Login (Vulnerable)</title>
+</head>
+<body>
+    <form name="frmUser" method="post" action="" align="center">
+        <div class="message"><?php if ($message != "") { echo $message; } ?></div>
+        <h3 align="center">Enter Login Details</h3>
+        Username:<br>
+        <input type="text" name="user_name"><br>
+        Password:<br>
+        <input type="password" name="password"><br><br>
+        <input type="submit" name="submit" value="Submit">
+        <input type="reset">
+    </form>
+</body>
+</html>

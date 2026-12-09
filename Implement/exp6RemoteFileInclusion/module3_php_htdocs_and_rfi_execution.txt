@@ -1,0 +1,113 @@
+====================================================================
+EXPERIMENT 6 - GUIDE 3: HTDOCS ME PHP RUN KARNA + LFI / RFI EXECUTION
+====================================================================
+
+AIM:
+1. Apni PHP web application (`login.php`, `index.php`, `logout.php`) ko
+   XAMPP ke `htdocs` folder me setup karke run karna.
+2. DVWA me **Local File Inclusion (LFI)** aur **Remote File Inclusion (RFI)**
+   attack perform karna.
+
+READY-MADE FILES ALREADY CREATED FOR YOU IN THIS FOLDER:
+`c:\Users\Chirag\Desktop\eh\Implement\exp6RemoteFileInclusion\sqlinjection\`
+Is folder ke andar aapko 4 clean & fixed files milengi:
+  - `login.php`    (Manual ke page 67 par missing lines fix kar di hain!)
+  - `index.php`    (Login success page)
+  - `logout.php`   (Logout script)
+  - `setup_db.sql` (`studusers` database & `login_user` table SQL script)
+
+====================================================================
+PART 1: `htdocs` ME PHP FILES KAISE DAALTE AUR CHALATE HAIN?
+====================================================================
+
+`htdocs` kya hota hai?
+`C:\xampp\htdocs\` Apache server ka main website folder hai. Jo bhi
+folder aap `htdocs` ke andar rakhte ho (jaise `sqlinjection`), wo browser
+me `http://localhost/<folder_name>/` se open hota hai!
+
+Step 1: Poora **`sqlinjection`** folder copy karo:
+        From: `c:\Users\Chirag\Desktop\eh\Implement\exp6RemoteFileInclusion\sqlinjection`
+        To:   `C:\xampp\htdocs\sqlinjection`
+
+        (Check karo ki `C:\xampp\htdocs\sqlinjection\login.php` exist karti hai.)
+
+Step 2: (Sirf agar aapka MySQL port 3306 nahi hai toh):
+        `C:\xampp\htdocs\sqlinjection\login.php` Notepad me kholo, line 7 par
+        `127.0.0.1:3306` ko apne XAMPP MySQL port se match kar lo (normally
+        `3306` hi hota hai, toh kuch change nahi karna padega).
+
+Step 3: Database (`studusers`) create karo (2 EASY OPTIONS):
+        --- Option A: phpMyAdmin se (Sabse Easy GUI Tarika!) ---
+        1. Browser me kholo: `http://localhost/phpmyadmin/`
+        2. Top menu me **Import** tab par click karo.
+        3. **Choose File** par click karke select karo:
+             `C:\xampp\htdocs\sqlinjection\setup_db.sql`
+        4. Neeche **Import** / **Go** button par click karo!
+        5. Left sidebar me `studusers` database aur `login_user` table dikh
+           jayegi (4 users data ke saath)!
+
+        --- Option B: XAMPP Shell se ---
+        1. XAMPP Control Panel -> **Shell** click karo.
+        2. Run karo:
+             mysql -u root < C:\xampp\htdocs\sqlinjection\setup_db.sql
+
+Step 4: PHP Website Direct Test Karo:
+        1. Browser me kholo:
+             http://localhost/sqlinjection/login.php
+        2. Normal Login test:
+           - Username: `vv` | Password: `vv` -> Submit dabao.
+           - Green page khulega: `Welcome Vidya. Click here to Logout.`
+           - `Logout` par click karo.
+        3. Manual wala SQL Injection test (Page 69):
+           - Username me type karo: `' OR '1'='1`  (ya `' OR 1=1 -- `)
+           - Password me kuch bhi daalo: `12345`
+           - Submit dabao -> Bina sahi username ke bhi **`Welcome IT`**
+             page par login ho jayega! Screenshot le lo!
+
+====================================================================
+PART 2: DVWA ME LOCAL & REMOTE FILE INCLUSION PERFORM KARNA
+====================================================================
+(Make sure DVWA Security **Low** par set ho — Guide 2 Step 6 dekho!)
+
+Step 1: DVWA me login karo (`http://localhost/DVWA-master/login.php`,
+        `admin` / `password`).
+Step 2: Left menu me **`File Inclusion`** par click karo.
+        Browser address bar kuch aisa dikhega:
+          http://localhost/DVWA-master/vulnerabilities/fi/?page=include.php
+
+--- A. Local File Inclusion (LFI) Test ---
+Step 3: URL me `?page=include.php` ki jagah test karo:
+          http://localhost/DVWA-master/vulnerabilities/fi/?page=file1.php
+        (Ya server ki local file read karne ke liye):
+          http://localhost/DVWA-master/vulnerabilities/fi/?page=../../../../xampp/htdocs/sqlinjection/login.php
+        Dekho kaise URL parameter badalne se server ki local file page ke
+        andar load ho jati hai! Screenshot le lo.
+
+--- B. Remote File Inclusion (RFI) Test 1 (Apna Login Page Include Karna) ---
+Step 4: Address bar me `?page=` ke aage poora URL daal kar Enter dabao:
+          http://localhost/DVWA-master/vulnerabilities/fi/?page=http://localhost/sqlinjection/login.php
+        Dekho! DVWA page ke andar aapki `sqlinjection/login.php` website
+        inject/load ho jayegi! Screenshot le lo.
+
+--- C. Remote File Inclusion (RFI) Test 2 (Google Page - Manual Question B) ---
+Step 5: Address bar me `?page=` ke aage daalo:
+          http://localhost/DVWA-master/vulnerabilities/fi/?page=http://www.google.com
+        Enter dabao!
+        (Note: Manual me Google homepage load hota dikhaya hai; agar aapke
+         XAMPP PHP 8 me Google HTTPS redirect / SSL ki wajah se blank ya
+         warning aaye, toh test karne ke liye `http://example.com` bhi try
+         kar sakte ho — wo turant load ho jata hai aur RFI proof deta hai!)
+        Screenshot le lo!
+
+--------------------------------------------------------------------
+CONCLUSION (FOR JOURNAL / VIVA):
+--------------------------------------------------------------------
+1. File Inclusion vulnerability tab hoti hai jab PHP code user ke URL
+   parameter (`$_GET['page']`) ko bina validation ke `include()` / `require()`
+   me daal deta hai.
+2. **LFI** me attacker server ke andar ki local sensitive files padh sakta hai.
+3. **RFI** (`allow_url_include = On` hone par) me attacker kisi external/remote
+   server ki file ya malicious PHP shell load karke execute kar sakta hai.
+4. **Prevention**: User input whitelist karo (sirf allowed filenames allow
+   karo) aur `php.ini` me `allow_url_include = Off` rakho!
+====================================================================

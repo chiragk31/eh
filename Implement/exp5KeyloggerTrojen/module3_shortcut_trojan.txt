@@ -1,0 +1,61 @@
+====================================================================
+EXPERIMENT 5 - MODULE 3 (PART B): CREATING A SIMPLE TROJAN SHORTCUT
+====================================================================
+
+AIM:
+Samajhna ki Trojan kaise kaam karta hai — ek harmless dikhne wale icon/file
+(jaise Chrome ya My Computer) ke peeche ek hidden command (`shutdown`)
+chhupa kar user ko dhokha dena.
+
+--------------------------------------------------------------------
+IMPORTANT: SHUTDOWN CANCEL KARNE KA COMMAND PEHLE YAAD RAKHO!
+--------------------------------------------------------------------
+Jab aap test ke liye apna shortcut double-click karoge, toh 50 seconds ka
+shutdown timer start ho jayega! Use turant cancel karne ke liye:
+- Press `Win + R` -> type karo:
+    shutdown -a
+  aur **Enter** dabao! (Turant "Logoff is cancelled" popup aayega aur PC
+  shutdown nahi hoga!)
+
+--------------------------------------------------------------------
+STEP-BY-STEP INSTRUCTIONS (MANUAL PAGE 59)
+--------------------------------------------------------------------
+Step 1: Desktop (ya kisi folder) par khali jagah **Right-Click** karo ->
+        **New** -> **Shortcut** par click karo.
+
+Step 2: "Type the location of the item:" box me ye exact command type karo:
+          shutdown -s -t 50 -c "Shutdown the machine"
+        Fir **Next** par click karo.
+
+        (Command ka matlab:
+         `-s` = Shutdown computer
+         `-t 50` = 50 seconds ke baad
+         `-c "..."` = Screen par custom message dikhana)
+
+Step 3: Shortcut ko koi believable/attractive naam do (jaise `Google Chrome`
+        ya `Free Games` ya `My Computer`) -> **Finish** par click karo.
+
+Step 4: Ab is naye shortcut ka icon change karke asli app jaisa banao:
+        - Shortcut par **Right-Click** -> **Properties** par click karo.
+        - **Shortcut** tab ke andar **Change Icon...** button par click karo
+          (agar warning aaye toh OK dabao).
+        - List me se koi innocent icon choose karo (jaise Folder, Computer,
+          ya Internet/Browser icon) -> **OK** -> **Apply** -> **OK**.
+
+Step 5: Test & Screenshot:
+        - Is icon ka screenshot le lo (dekhne me normal app lagta hai, par
+          andar shutdown command hai!).
+        - Agar double-click karke test karo, toh popup aane par uska
+          screenshot le lo, aur TURANT `Win + R` -> `shutdown -a` run karke
+          shutdown cancel kar do!
+
+Step 6: Test complete hone ke baad Desktop se ye test shortcut delete
+        kar do.
+
+--------------------------------------------------------------------
+WHAT YOU LEARNED (FOR VIVA):
+--------------------------------------------------------------------
+**Trojan Horse** ek aisa program/file hota hai jo bahar se useful ya normal
+dikhayi deta hai (jaise fake icon/game), lekin user ke click karte hi
+peeche malicious/unwanted action execute karta hai.
+====================================================================

@@ -1,0 +1,171 @@
+
+ INTRUSION DETECTION USING SNORT IDS
+
+
+AIM:
+Snort IDS (Intrusion Detection System) Windows par install aur configure
+karna, uske teeno modes (Sniffer, Packet Logger, IDS) samajhna, aur Nmap/Ping
+scan detect karke alert logs generate karna.
+
+SNORT KE 3 MAIN MODES:
+1. Sniffer Mode: Network packets padhta hai aur live CMD console par dikhata hai.
+2. Packet Logger Mode: Capture kiye hue packets ko hard disk par save karta hai.
+3. Network IDS Mode: Traffic ko `snort.conf` aur `rules` se match karta hai,
+   aur agar koi attack/scan dikhe toh alert aur log file banata hai!
+
+--------------------------------------------------------------------
+STEP 0: DOWNLOAD & INSTALL TOOLS (NPCAP + SNORT + SNORT RULES)
+--------------------------------------------------------------------
+
+1. Download & Install Npcap (WinPcap Compatibility Mode ke saath!):
+   - Link: https://nmap.org/npcap/dist/ (ya https://npcap.com/)
+   - Latest `.exe` (manual me `npcap-0.9984.exe`) download karo.
+   - Install karte waqt **"Install Npcap in WinPcap API-compatible Mode"**
+     checkbox ko **ZARUR TICK** karna! (Snort 2.9 Windows par isi mode ke
+     bina interfaces detect nahi kar pata.)
+   - Agar pehle se Nmap ke saath Npcap install kiya hai bina is checkbox ke,
+     toh Npcap ko dubara run karke ye option tick karke reinstall kar lo.
+
+2. Download & Install Snort (Windows):
+   - Browser me kholo: https://www.snort.org/downloads
+   - "Snort" -> **Binaries** section ke neeche Windows installer dhoondho:
+     `Snort_2_9_xx_Installer.x64.exe` (manual me `Snort_2_9_18_1_Installer.x64.exe`
+     hai; agar 2.9.20 ya latest 2.9.x mile toh wo bhi chalega).
+   - Installer par right-click -> "Run as administrator" -> Next -> I Agree ->
+     Install location default **`C:\Snort`** hi rehne do! -> Install -> Close.
+
+3. Download Snort Rules:
+   - Wapis jao: https://www.snort.org/downloads
+   - Thoda neeche scroll karke **Rules** section me jao:
+     * **Community Rules** (`Snort v2.9` -> `community-rules.tar.gz`) bina
+       account ke seedha download ho jata hai!
+     * Ya manual ke hisaab se free Sign Up / Login karke **Registered** rules
+       (`snortrules-snapshot-29xxx.tar.gz`) download kar sakte ho.
+   - Downloaded `.tar.gz` file ko extract karne ke liye **WinRAR** / **7-Zip**
+     use karo (ya PowerShell me `tar -xvzf filename.tar.gz`).
+
+4. Copy Rules & Config into `C:\Snort`:
+   - Extracted folder ke andar `rules` folder milega -> uski saari `.rules`
+     files copy karke **`C:\Snort\rules\`** me paste karo.
+   - Extracted folder ke `etc` folder me `snort.conf` milega -> use copy karke
+     **`C:\Snort\etc\`** me paste karo (agar replace maange toh Replace karo).
+   - (Tip: `C:\Snort\rules` me agar `white_list.rules` aur `black_list.rules`
+     files na hon, toh Notepad se 2 empty files is naam se bana lena, warna
+     error aa sakta hai!)
+
+--------------------------------------------------------------------
+PART 1: SNORT KO SNIFFER MODE ME CHALANA (CHECK INTERFACE)
+--------------------------------------------------------------------
+Step 1: Command Prompt ko **Run as Administrator** se kholo.
+
+Step 2: Snort ke `bin` folder me jao:
+          cd C:\Snort\bin
+
+Step 3: Apne PC ke network interfaces ki list dekho:
+          snort -W
+        Isme har interface ke aage ek **Index number** (1, 2, 3...) dikhega.
+        Jis interface par aapka active Wi-Fi ya Ethernet hai (Microsoft / Intel /
+        Realtek wala — VMWare wala nahi!), uska Index number note karo.
+        (Example: maan lo aapka index number `3` hai; apna actual number use karna!)
+
+Step 4: Sniffer Mode run karo (replace `3` with your index number):
+          snort -dev -i 3
+        Ab CMD screen par live network packets scroll hote hue dikhenge!
+        Iska screenshot le lo. Band karne ke liye `Ctrl + C` dabao.
+
+--------------------------------------------------------------------
+PART 2: SNORT.CONF CONFIGURE KARNA (IDS MODE KE LIYE)
+--------------------------------------------------------------------
+`C:\Snort\etc\snort.conf` file ko Notepad++ ya Notepad (Run as Admin) me kholo
+aur neeche diye gaye changes karo (Ctrl+F se lines search kar sakte ho):
+
+1. Apna Network IP set karo:
+   Dhoondho `ipvar HOME_NET` aur change karo (ya `any` bhi rakh sakte ho demo me):
+     ipvar HOME_NET 192.168.1.0/24   (ya `ipvar HOME_NET any`)
+
+2. Paths ko Windows format (`C:\Snort\...`) me badlo:
+   Linux ke `/usr/local/lib/...` ya `../rules` paths ko replace karo:
+     var RULE_PATH c:\snort\rules
+     var SO_RULE_PATH c:\snort\so_rules
+     var PREPROC_RULE_PATH c:\snort\preproc_rules
+     var WHITE_LIST_PATH c:\snort\rules
+     var BLACK_LIST_PATH c:\snort\rules
+
+3. Dynamic libraries ka path set karo (Step #4 section in snort.conf):
+     dynamicpreprocessor directory C:\Snort\lib\snort_dynamicpreprocessor
+     dynamicengine C:\Snort\lib\snort_dynamicengine\sf_engine.dll
+   (Note: Agar `dynamicdetection` line ho aur folder empty ho toh uske aage
+    `#` laga kar comment kar do.)
+
+4. Classification aur Reference config paths update karo:
+     include c:\Snort\etc\classification.config
+     include c:\Snort\etc\reference.config
+
+5. ICMP rules enable karo (aage se `#` hatao agar laga ho):
+     include $RULE_PATH/icmp.rules
+     include $RULE_PATH/icmp-info.rules
+   (Agar aapne sirf `community-rules` download kiya hai aur `icmp.rules` file
+    nahi hai, toh apni khud ki 1 simple rule `C:\Snort\rules\local.rules`
+    me add kar sakte ho:
+      alert icmp any any -> $HOME_NET any (msg:"ICMP Ping Detected"; sid:1000001; rev:1;)
+    aur `snort.conf` me check karo `include $RULE_PATH/local.rules` uncommented ho!)
+
+6. Alert log output add karo (search `output alert` / `Step #6`):
+     output alert_fast: snort-alerts.ids
+
+7. Error dene wali lines ko comment (`#` lagao aage) karo (manual steps 21-22):
+   - Agar whitelist/blacklist files nahi hain toh unhe `#` se comment karo, aur
+     `nested_ip inner , \` ko `nested_ip inner #, \` kar do.
+   - Ye normalize lines comment karo:
+       #preprocessor normalize_ip4
+       #preprocessor normalize_tcp: ips ecn stream
+       #preprocessor normalize_icmp4
+       #preprocessor normalize_ip6
+       #preprocessor normalize_icmp6
+   - Agar `decompress_swf` / `decompress_pdf` par error aaye toh unke aage
+     bhi `#` laga do.
+
+8. File Save (`Ctrl + S`) karo.
+
+9. Config Test karo (ye bahut zaroori step hai — error turant pata chal jayega):
+     snort -T -c C:\Snort\etc\snort.conf -i 3
+   Agar last me likha aaye: **`Snort successfully validated the configuration!`**
+   toh aapka config 100% sahi hai!
+
+--------------------------------------------------------------------
+PART 3: SNORT KO IDS MODE ME RUN KARNA & ATTACK DETECT KARNA
+--------------------------------------------------------------------
+Step 1: Admin CMD (`C:\Snort\bin`) me ye command run karo (replace `3` with
+        your interface index):
+          snort -A console -i 3 -c C:\Snort\etc\snort.conf -l C:\Snort\log -K ascii
+        (Ya basic IDS command: snort -c C:\Snort\etc\snort.conf -l C:\Snort\log -i 3)
+
+Step 2: Ab kisi doosre PC/phone ya doosri CMD window se is PC ko PING karo ya
+        Nmap scan chalao:
+          ping <your_PC_IP>
+          ya: nmap -sS <your_PC_IP>
+
+Step 3: Snort wali CMD window me turant live ALERTS print hote hue dikhenge!
+        (Jaise `ICMP Ping Detected` ya HTTP/Port scan alerts.)
+        Live alerts ka screenshot le lo!
+
+Step 4: `Ctrl + C` dabakar Snort band karo.
+        Band hote hi Snort ek **Detailed Summary Report** print karega
+        (Total packets processed, protocols, alerts count) — iska bhi
+        screenshot le lo!
+
+Step 5: Log Files Check karo:
+        - File Explorer me **`C:\Snort\log\`** folder kholo.
+        - Wahan `snort-alerts.ids` (ya `alert.ids`) aur IP-address ke naam ke
+          folders dikhenge.
+        - `snort-alerts.ids` ko Notepad / WordPad / Notepad++ me open karke
+          saved logs dekho aur screenshot le lo.
+
+--------------------------------------------------------------------
+SUMMARY FOR VIVA:
+--------------------------------------------------------------------
+Snort signature-based Intrusion Detection System hai jo network packets ko
+`rules` ke saath match karta hai aur suspicious activity (jaise Ping sweep,
+Nmap port scan, ya malicious payload) milte hi real-time alert & log file
+generate karta hai.
+====================================================================

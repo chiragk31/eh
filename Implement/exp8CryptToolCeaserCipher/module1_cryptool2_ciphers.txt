@@ -1,0 +1,39 @@
+EXPERIMENT 8 - MODULE 1: CRYPTOOL 2 (CAESAR, SUBSTITUTION, PLAYFAIR)
+======================================================================
+
+DOWNLOAD & INSTALL:
+1. Open: https://www.cryptool.org/en/ct2/downloads
+2. Download **CrypTool 2.1 (Stable Version - EXE Installer)** -> Run & Install.
+   (Requires 64-bit Windows + .NET Framework 4.7.2+.)
+
+COMMON WIZARD STEPS (FOR ALL 3 CIPHERS):
+1. Open CrypTool 2 -> Click **Use the wizard** (under Main functions).
+2. Select **Encryption/Decryption** -> Next.
+3. Select **Classic Encryption/Decryption** -> Next.
+
+--- A) CAESAR CIPHER ---
+1. Select **Caesar** -> Next.
+2. Encrypt:
+   - Mode: **Encrypt**
+   - Message: `hi how r you`
+   - Key: `3`
+   - Click Next -> Output: `kl krz u brx` (Take screenshot)
+3. Decrypt:
+   - Click Back -> Mode: **Decrypt** -> Message: `kl krz u brx` -> Key: `3`
+   - Click Next -> Output: `hi how r you` (Take screenshot)
+
+--- B) SUBSTITUTION CIPHER ---
+1. Go back to Algorithm Selection -> Select **Substitution** -> Next.
+2. Encrypt:
+   - Mode: **Encrypt** | Message: `hello world` | Key/Mapping: enter keyword or
+     keep default substitution alphabet -> Next -> Note ciphertext. (Screenshot)
+3. Decrypt:
+   - Mode: **Decrypt** | Paste ciphertext with same key -> Next -> Original text.
+
+--- C) PLAYFAIR CIPHER ---
+1. Go back to Algorithm Selection -> Select **Playfair** -> Next.
+2. Encrypt:
+   - Mode: **Encrypt** | Message: `HELLO` | Key: `MONARCHY` (or any keyword) -> Next.
+   - Note encrypted output. (Screenshot)
+3. Decrypt:
+   - Mode: **Decrypt** | Paste ciphertext + same Key (`MONARCHY`) -> Next -> Original text.

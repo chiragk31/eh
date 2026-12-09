@@ -1,0 +1,27 @@
+
+EXPERIMENT 2 - MODULE 3: ARCHIVED WEBSITE (WAYBACK MACHINE)
+
+AIM:
+Kisi website ka purana (historical / archived) version dekhna — ki wo
+website saalo pehle kaisi dikhti thi aur us par kya content tha.
+
+TOOL / WEBSITE:
+- https://www.archive.org  (ya direct: https://web.archive.org)
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------
+WHAT YOU LEARNED (FOR VIVA / CONCLUSION):
+--------------------------------------------------------------------
+Wayback Machine (archive.org) internet ka digital archive hai. Ethical hacking
+me passive footprinting ke liye isse purane pages, purane URLs, old admin
+paths, ya removed files/information ka pata lagaya ja sakta hai — bina live
+website par koi request bheje.
+====================================================================

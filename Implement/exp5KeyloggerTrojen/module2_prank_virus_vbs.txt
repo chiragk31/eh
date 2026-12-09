@@ -1,0 +1,76 @@
+====================================================================
+EXPERIMENT 5 - MODULE 2 (PART A): CREATING A PRANK VIRUS (.VBS)
+====================================================================
+
+AIM:
+Windows VBScript (`wscript.shell`) ki madad se samajhna ki ek simple
+prank script keyboard inputs (CapsLock, NumLock, ScrollLock, aur text)
+ko kaise automate/hijack karti hai.
+
+Reference Video in Manual: https://www.youtube.com/watch?v=-TSWzErSxC4
+
+--------------------------------------------------------------------
+IMPORTANT SAFETY WARNING (PEHLE YE PADHO!)
+--------------------------------------------------------------------
+Manual wala code ek **infinite `do ... loop`** chalata hai jo har 100ms
+me `"I am a Virus"` type karta rehta hai aur CapsLock/NumLock dabata
+rehta hai! Agar aapne ise direct chala diya aur stop karna nahi aaya,
+toh aap kuch type nahi kar paoge!
+
+ISLIYE:
+1. Neeche **Safer Test Version** (jo sirf 5 baar chal kar ruk jata hai)
+   diya hai — testing ke liye PEHLE wahi try karo!
+2. Agar manual wala infinite loop chalao toh band karne ka tarika pehle
+   yaad rakho:
+   - Press `Ctrl + Shift + Esc` (Task Manager khulega)
+   - Processes/Details tab me **`Microsoft Windows Based Script Host`**
+     (ya **`wscript.exe`**) dhoondho -> Right-click -> **End Task**!
+
+--------------------------------------------------------------------
+STEP-BY-STEP INSTRUCTIONS
+--------------------------------------------------------------------
+Step 1: Notepad open karo.
+
+Step 2: Ye code type/paste karo:
+
+  --- (A) SAFER TEST VERSION (Recommended for demo - stops after 5 loops) ---
+  set x = wscript.createobject("wscript.shell")
+  For i = 1 To 5
+      wscript.sleep 500
+      x.sendkeys "{CAPSLOCK}"
+      x.sendkeys "{NUMLOCK}"
+      x.sendkeys "I am a Virus "
+      x.sendkeys "{SCROLLLOCK}"
+  Next
+
+  --- (B) EXACT MANUAL CODE (Infinite loop - use carefully!) ---
+  set x=wscript.createobject("wscript.shell")
+  do
+  wscript.sleep 100
+  x.sendkeys"{CAPSLOCK}"
+  x.sendkeys"{NUMLOCK}"
+  x.sendkeys"I am a Virus"
+  x.sendkeys"{SCROLLLOCK}"
+  loop
+
+Step 3: Notepad me **File -> Save As...** karo:
+        - File name: **`virus_demo.vbs`**
+        - Save as type: **All Files (*.*)** select karo (warna `.vbs.txt` ban jayega!).
+
+Step 4: Demo dekhne ke liye:
+        - Ek khali **Notepad** window open rakho aur uske andar click karo.
+        - Ab `virus_demo.vbs` par double-click karo aur turant khali Notepad
+          window par click kar do.
+        - Keyboard ki CapsLock/NumLock lights blink hongi aur Notepad me
+          `"I am a Virus"` automatically type hone lagega!
+
+Step 5: Screenshot lo (aur agar infinite version chalaya hai toh `Ctrl+Shift+Esc`
+        -> Task Manager -> `wscript.exe` -> End Task karke band karo).
+
+--------------------------------------------------------------------
+WHAT YOU LEARNED (FOR VIVA):
+--------------------------------------------------------------------
+VBScript (`WScript.Shell`) Windows ka built-in scripting host hai. Attackers
+ya pranksters `SendKeys` jaise system APIs ka misuse karke user ke keyboard
+aur system behavior ko disturb kar sakte hain.
+====================================================================

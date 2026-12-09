@@ -1,0 +1,33 @@
+EXPERIMENT 7 - MODULE 1: PHP SQL INJECTION & PREVENTION
+=======================================================
+
+FILES READY IN `sqlinjection/` FOLDER:
+- login.php           (Vulnerable login)
+- loginpreventsql.php (Protected login using Prepared Statement)
+- index.php
+- logout.php
+- setup_studusers.sql
+
+SETUP STEPS:
+1. Start Apache & MySQL in XAMPP Control Panel.
+2. Copy `sqlinjection` folder to `C:\xampp\htdocs\sqlinjection`.
+   (If MySQL port is not 3306, update `127.0.0.1:3306` in `login.php` & `loginpreventsql.php`.)
+3. Open `http://localhost/phpmyadmin` -> Import -> select `setup_studusers.sql` -> Go.
+   (Creates `studusers` database + `login_user` table with 4 users.)
+
+PART A - TEST SQL INJECTION (VULNERABLE):
+1. Open: http://localhost/sqlinjection/login.php
+2. Enter:
+   Username: ' OR 1=1 #
+   Password: 123
+3. Click Submit -> Logs in as "Welcome IT" without password! (Take screenshot)
+4. Click Logout.
+
+PART B - TEST PREVENTION (PREPARED STATEMENT):
+1. Open: http://localhost/sqlinjection/loginpreventsql.php
+2. Enter same payload:
+   Username: ' OR 1=1 #
+   Password: 123
+3. Click Submit -> Shows "Invalid Username or Password!" (Attack blocked! Take screenshot)
+4. Now test valid login:
+   Username: vv | Password: vv -> Logs in to "Welcome Vidya".

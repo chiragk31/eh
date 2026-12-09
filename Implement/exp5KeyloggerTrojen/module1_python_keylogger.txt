@@ -1,0 +1,65 @@
+====================================================================
+EXPERIMENT 5 - MODULE 1: CREATING A KEYLOGGER USING PYTHON
+====================================================================
+
+AIM:
+Python aur `pynput` library use karke ek simple educational keylogger
+banana jo keyboard strokes ko local file (`keyLog.txt`) me record kare.
+
+FILES IN THIS FOLDER:
+- `keylogger.py`  (Ready-to-run Python file)
+- `keyLog.txt`    (Jab script run karoge tab automatically yahin banegi)
+
+--------------------------------------------------------------------
+STEP 1: `pynput` LIBRARY INSTALL KARO (FIRST TIME ONLY)
+--------------------------------------------------------------------
+(Manual page 57 me Anaconda Prompt / CMD me `pip install pynput` dikhaya
+hai. Aap regular Command Prompt ya Anaconda Prompt dono use kar sakte ho.)
+
+1. Windows me `cmd` (Command Prompt) open karo.
+2. Ye command run karo:
+     pip install pynput
+3. Wait karo jab tak `Successfully installed pynput-...` na likha aaye.
+   (Iska screenshot le lo — manual page 57 jaisa!)
+
+--------------------------------------------------------------------
+STEP 2: `keylogger.py` EXECUTE KARO
+--------------------------------------------------------------------
+1. Command Prompt me is folder me jao:
+     cd c:\Users\Chirag\Desktop\eh\Implement\exp5KeyloggerTrojen
+2. Python file run karo:
+     python keylogger.py
+3. Terminal par dikhega:
+     === Educational Keylogger Demo (Exp 5) ===
+     Logging keystrokes to: ...\keyLog.txt
+     Type anything to test, then press [ESC] to stop.
+
+--------------------------------------------------------------------
+STEP 3: TEST & STOP KARO
+--------------------------------------------------------------------
+1. Jab terminal chal raha ho, tab **Notepad** (ya koi bhi text box) kholo
+   aur kuch test words type karo, jaise:
+     Hello Ethical Hacking Lab
+2. Test karne ke baad keyboard par **`ESC`** button dabao!
+   (Script automatically band ho jayegi aur `Done!` print karegi.)
+
+--------------------------------------------------------------------
+STEP 4: OUTPUT FILE (`keyLog.txt`) CHECK KARO
+--------------------------------------------------------------------
+1. Isi folder (`exp5KeyloggerTrojen`) me **`keyLog.txt`** file ban gayi
+   hogi — use double-click karke Notepad me open karo.
+2. Usme har keystroke timestamp ke saath dikhega, jaise:
+     2026-12-08 21:40:10,123: 'H'
+     2026-12-08 21:40:10,250: 'e'
+     ...
+3. Terminal window aur `keyLog.txt` dono ka screenshot le lo (practical
+   report ke liye).
+
+--------------------------------------------------------------------
+NOTE (MANUAL DIFFERENCE & SAFETY):
+--------------------------------------------------------------------
+- Manual me `log_dir = "D:/"` likha hai (agar kisi PC me D: drive na ho
+  toh error aata hai). Is script me `keyLog.txt` automatically isi folder
+  me save hoti hai, aur `ESC` dabane par cleanly stop ho jati hai!
+- Educational Purpose Only: Isse sirf apne PC par testing ke liye chalayein.
+====================================================================

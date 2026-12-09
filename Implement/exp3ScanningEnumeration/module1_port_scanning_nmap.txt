@@ -1,0 +1,59 @@
+
+ PORT SCANNING USING NMAP
+
+Nmap tool use karke kisi target IP ya website ke open ports aur running
+services scan karna (port scanning).
+
+
+
+1. Download Nmap:
+https://nmap.org/download.html
+ Download Npcap:
+ - Link: https://nmap.org/npcap/dist/ (ya https://npcap.com/)
+ - Latest `npcap-x.xx.exe` download karo (manual me `npcap-0.9984.exe` hai).
+3. Install Nmap & Npcap:
+4. Verify Installation:
+
+nmap --version
+
+
+
+
+ PORT SCANNING
+
+Scan Open Ports
+nmap --open 127.0.0.1
+nmap --open scanme.nmap.org
+nmap --open scanme.nmap.org | more /E)
+
+
+- Scan Single Port 
+
+  nmap -p 80 127.0.0.1
+  (Ya: nmap -p 80 scanme.nmap.org)
+
+
+
+ -Scan Specified Range of Ports ---
+
+  nmap -p 1-200 127.0.0.1
+  (Ya: nmap -p 1-200 scanme.nmap.org)
+
+Kya dikhega: Port 1 se leke port 200 tak ke sabhi ports scan honge aur
+open/filtered ports list honge.
+
+- Scan Entire Port Range (All 65,535 Ports) ---
+
+  nmap -p 1-65535 127.0.0.1 | more /E
+  (Ya: nmap -p 1-65535 scanme.nmap.org | more /E)
+
+
+
+ Scan Top 100 Ports (Fast Scan) ---
+
+  nmap -F 127.0.0.1
+  (Ya: nmap -F scanme.nmap.org)
+
+
+
+

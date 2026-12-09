@@ -1,0 +1,111 @@
+====================================================================
+EXPERIMENT 6 - GUIDE 2: SIMPLIFIED DVWA SETUP GUIDE
+====================================================================
+
+DVWA (Damn Vulnerable Web Application) ek intentionally vulnerable
+PHP/MySQL practice website hai jisme hum legal tarike se Local/Remote
+File Inclusion, SQL Injection, etc. test karte hain.
+
+PREREQUISITE:
+- Guide 1 (`module1_xampp_install_guide.txt`) follow karke XAMPP install
+  aur Apache + MySQL Start hone chahiye.
+
+--------------------------------------------------------------------
+STEP 1: DOWNLOAD & EXTRACT DVWA
+--------------------------------------------------------------------
+1. Browser me kholo: https://dvwa.co.uk/ (ya direct GitHub repo:
+   https://github.com/digininja/DVWA -> green **Code** button -> **Download ZIP**).
+2. Aapko **`DVWA-master.zip`** milegi.
+3. Zip file ko extract karo aur uske andar wale **`DVWA-master`** folder ko
+   copy/move karke yahan daalo:
+     `C:\xampp\htdocs\DVWA-master`
+
+   (Check karo: `C:\xampp\htdocs\DVWA-master\index.php` aur `setup.php`
+    direct us folder ke andar hone chahiye — double folder `DVWA-master\DVWA-master`
+    mat banne dena!)
+
+--------------------------------------------------------------------
+STEP 2: `config.inc.php` SETUP KARO (EASY 2-MINUTE EDIT)
+--------------------------------------------------------------------
+1. Folder kholo:
+     `C:\xampp\htdocs\DVWA-master\config\`
+2. Wahan ek file hogi: `config.inc.php.dist`
+   Is file ko **Rename** karo aur `.dist` hata do, taaki naam ban jaye:
+     `config.inc.php`
+3. Ab `config.inc.php` ko Notepad me open karo aur ye lines check/edit karo:
+     $_DVWA[ 'db_server' ]   = '127.0.0.1';
+     $_DVWA[ 'db_database' ] = 'dvwa';
+     $_DVWA[ 'db_user' ]     = 'root';
+     $_DVWA[ 'db_password' ] = '';
+     $_DVWA[ 'db_port' ]     = '3307';
+   (Note: Agar XAMPP Control Panel me MySQL ka port `3306` ki jagah `3307`
+    ya `3309` dikh raha hai, toh yahan `'3306'` ki jagah apna port likho!)
+4. File Save (`Ctrl + S`) karo.
+
+--------------------------------------------------------------------
+STEP 3: `allow_url_include = On` KARO (RFI KE LIYE BAHUT ZAROORI!)
+--------------------------------------------------------------------
+By default XAMPP me Remote File Inclusion band rehta hai. Isse ON karne
+ke liye:
+1. **XAMPP Control Panel** me **Apache** ke aage **Config** button par
+   click karo -> **`PHP (php.ini)`** par click karo (Notepad me khulega).
+2. `Ctrl + F` dabao aur search karo:
+     allow_url_include
+3. Wahan likha hoga:
+     allow_url_include = Off
+   Ise change karke kar do:
+     allow_url_include = On
+4. Check karo ki `allow_url_fopen = On` bhi `On` ho (usually pehle se On rehta hai).
+5. File Save (`Ctrl + S`) karo aur Notepad band karo.
+6. XAMPP Control Panel me **Apache** ko **Stop** karo aur fir wapis **Start**
+   karo (restart zaroori hai taaki nayi setting apply ho!).
+
+--------------------------------------------------------------------
+STEP 4: DVWA DATABASE CREATE KARO
+--------------------------------------------------------------------
+1. XAMPP Control Panel me **Shell** par click karo -> type karo:
+     mysql -u root
+2. Ye commands type karke Enter dabao:
+     CREATE DATABASE dvwa;
+     SHOW DATABASES;
+   (Confirm karo ki list me `dvwa` dikh raha hai.)
+
+   --- IMPORTANT FIX (AGAR NEXT STEP ME MARIA-DB ROOT ERROR AAYE TOH) ---
+   Kuch naye DVWA versions MariaDB par `root` user allow nahi karte aur
+   error dete hain: "Cannot use root with MariaDB" / "Access denied".
+   Agar aisa error aaye, toh bas ye 3 lines Shell me paste kar do:
+     CREATE USER 'dvwa'@'localhost' IDENTIFIED BY 'p@ssword';
+     GRANT ALL PRIVILEGES ON dvwa.* TO 'dvwa'@'localhost';
+     FLUSH PRIVILEGES;
+   Aur `C:\xampp\htdocs\DVWA-master\config\config.inc.php` me:
+     $_DVWA[ 'db_user' ]     = 'dvwa';
+     $_DVWA[ 'db_password' ] = 'p@ssword';
+   save kar do! (Agar `root` bina error chal jaye toh iski zaroorat nahi!)
+
+--------------------------------------------------------------------
+STEP 5: SETUP PAGE RUN KARO & LOGIN KARO
+--------------------------------------------------------------------
+1. Browser open karo aur URL daalo:
+     http://localhost/DVWA-master/setup.php
+2. Neeche scroll karo — check karo `allow_url_include: Enabled` aur
+   `allow_url_fopen: Enabled` **GREEN** me dikhne chahiye!
+3. Sabse neeche **`Create / Reset Database`** button par click karo.
+4. Likha aayega: **`Setup successful!`** aur neeche login link hoga (ya
+   automatically login page khul jayega).
+   Screenshot le lo!
+
+5. Login page (`http://localhost/DVWA-master/login.php`) par daalo:
+   - Username: `admin`
+   - Password: `password`
+   Click **Login**.
+
+--------------------------------------------------------------------
+STEP 6: DVWA SECURITY LEVEL "LOW" SET KARO (MOST IMPORTANT!)
+--------------------------------------------------------------------
+1. Login karne ke baad left menu me sabse neeche **`DVWA Security`** par
+   click karo.
+2. Dropdown se **`Low`** select karo aur **`Submit`** button par click karo!
+   (Agar Security `Impossible` ya `High` rahi, toh File Inclusion attack
+    kaam nahi karega!)
+3. Screenshot le lo — ab aapka DVWA hacking lab 100% ready hai!
+====================================================================

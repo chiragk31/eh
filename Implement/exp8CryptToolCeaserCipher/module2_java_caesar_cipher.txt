@@ -1,0 +1,25 @@
+EXPERIMENT 8 - MODULE 2: JAVA CAESAR CIPHER PROGRAM
+=====================================================
+
+READY FILE IN THIS FOLDER:
+- `CeaserCipher.java`
+
+EXECUTION STEPS (CMD / TERMINAL):
+1. Open `cmd` and go to this folder:
+     cd c:\Users\Chirag\Desktop\eh\Implement\exp8CryptToolCeaserCipher
+
+2. Compile the Java file:
+     javac CeaserCipher.java
+
+3. Run the program:
+     java CeaserCipher
+
+4. Test Input:
+   - Enter any String: `Hello World`
+   - Enter the Key: `5`
+
+5. Expected Output:
+   Encrypted String is: Mjqqt Btwqi
+   Decrypted String is: Hello World
+
+6. Take screenshot of CMD output for your report.

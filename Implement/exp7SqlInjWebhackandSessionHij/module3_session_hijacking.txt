@@ -1,0 +1,45 @@
+EXPERIMENT 7 - MODULE 3: SESSION HIJACKING
+==========================================
+
+IMPORTANT RULE:
+DO NOT click "Logout" when switching users! Clicking Logout deletes the
+session from the server. Instead, delete/replace the cookie in Browser DevTools.
+
+NO EXTENSION NEEDED (USE CHROME/EDGE DEVTOOLS `F12`):
+(Manual uses EditThisCookie, which is discontinued in Chrome. DevTools works identically.)
+
+STEPS:
+1. Open Chrome/Edge -> press `Ctrl+Shift+Delete` -> Clear cookies for localhost
+   (or open an Incognito/normal tab cleanly).
+
+2. Open: http://localhost/sqlinjection/login.php
+   Login as Admin:
+   - Username: admin
+   - Password: admin
+   -> Page shows: "Welcome IT."
+
+3. Copy Admin's PHPSESSID:
+   - Press `F12` -> go to **Application** tab -> left menu **Cookies** -> `http://localhost`.
+   - Find `PHPSESSID` and copy its **Value** (example: `tgi4p6cspac1rn1gdgf4n972i8`).
+   - Save this ID in Notepad. (Take screenshot)
+
+4. Delete cookie (DO NOT click Logout!):
+   - In DevTools Cookies table -> right-click `PHPSESSID` -> **Delete**.
+   - Refresh page (`F5`) -> goes back to login/please login screen.
+
+5. Login as normal user `vv`:
+   - Open: http://localhost/sqlinjection/login.php
+   - Username: vv | Password: vv
+   -> Page shows: "Welcome Vidya."
+   - Check DevTools -> `PHPSESSID` now has a different value for `vv`. (Take screenshot)
+
+6. Hijack Admin session:
+   - In DevTools Cookies (`PHPSESSID`) -> double-click the **Value** field.
+   - Replace `vv`'s value with **Admin's saved PHPSESSID** -> press `Enter`. (Take screenshot)
+
+7. Refresh page (`F5`) on `index.php`:
+   - Without entering Admin's password, page changes from **"Welcome Vidya."**
+     to **"Welcome IT."**! (Take screenshot)
+
+PREVENTION:
+- Use HTTPS (SSL/TLS) + `HttpOnly` and `Secure` cookie flags + VPN on public Wi-Fi.

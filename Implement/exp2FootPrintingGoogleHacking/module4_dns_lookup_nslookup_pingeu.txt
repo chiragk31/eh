@@ -1,0 +1,71 @@
+
+(NSLOOKUP & PING.EU)
+
+
+AIM:
+Websites (jaise `www.indiana.edu` aur `www.gmail.com`) ki DNS information
+nikalna — specifically unke IP addresses (IPv4 / IPv6) aur Aliases (CNAME).
+
+
+Method 1: Windows Command Prompt (`cmd`) me `nslookup` command se
+Method 2: Online website `https://ping.eu` par DNS Lookup tool se
+
+cmd (NSLOOKUP)
+
+nslookup www.indiana.edu
+
+
+- Server / Address: Aapke router/ISP ka DNS server (e.g. 192.168.x.x)
+- Name: Real canonical domain name (e.g. indiana.edu)
+- Addresses: IPv6 aur IPv4 IP addresses (e.g. 129.79.123.149, etc.)
+- Aliases: www.indiana.edu
+
+
+nslookup www.gmail.com
+
+
+        - Name: googlemail.l.google.com
+        - Addresses: IPv6 aur IPv4 addresses
+        - Aliases: www.gmail.com, mail.google.com
+
+
+          nslookup bvimit.co.in
+
+
+
+====================================================================
+METHOD 2: USING PING.EU WEBSITE (ONLINE DNS LOOKUP)
+
+
+ Ye website kholo:
+          https://ping.eu
+
+Step 3: Homepage par tools ki list me **DNS lookup** ("Look up DNS record")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------
+WHAT YOU LEARNED (FOR VIVA / CONCLUSION):
+--------------------------------------------------------------------
+1. DNS (Domain Name System) domain names (jaise www.gmail.com) ko IP
+   addresses me translate karta hai (phonebook of the internet).
+2. `nslookup` ek built-in command-line tool hai jo A/AAAA records (IPs),
+   CNAME records (Aliases), aur DNS server details dikhata hai.
+3. `ping.eu` jaise online tools se hum remote server se DNS records verify
+   kar sakte hain.
+====================================================================

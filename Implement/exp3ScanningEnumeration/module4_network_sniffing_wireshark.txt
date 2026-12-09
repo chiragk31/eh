@@ -1,0 +1,122 @@
+====================================================================
+EXPERIMENT 3 - MODULE 4 (PART D): NETWORK SNIFFING USING WIRESHARK
+====================================================================
+
+AIM:
+Wireshark packet analyzer use karke live network traffic capture karna,
+packets ko analyze karna, filters lagana, aur unencrypted HTTP traffic se
+login credentials (username & password) sniff karke security risk samajhna.
+
+--------------------------------------------------------------------
+STEP 0: DOWNLOAD & INSTALL WIRESHARK (WINDOWS)
+--------------------------------------------------------------------
+1. Download Wireshark:
+   - Browser me kholo: https://www.wireshark.org/download.html
+   - **Windows x64 Installer** (manual me `3.4.8` diya hai; aap latest
+     stable 64-bit installer download kar sakte ho) par click karo.
+
+2. Install Wireshark (+ Npcap):
+   - Downloaded `Wireshark-win64-....exe` ko double-click karke run karo.
+   - Next -> "Noted" / License Agreement -> Next.
+   - Components screen par sab default rehne do -> Next.
+   - **Install Npcap** screen aayegi -> agar Npcap already Nmap/Snort ke
+     saath install hai toh skip/keep kar sakte ho, warna "Install Npcap"
+     checked rehne do -> Next -> Install.
+   - Finish par click karo.
+
+--------------------------------------------------------------------
+PART 1: WIRESHARK USER INTERFACE & PACKET CAPTURE (QUESTION a)
+--------------------------------------------------------------------
+
+--- 4.1 Wireshark ke Main Parts ---
+Jab Wireshark open hota hai aur packets capture hote hain, toh screen par
+ye main parts hote hain:
+1. Menu Bar & Main Toolbar: Capture Start (blue shark fin), Stop (red square),
+   Restart buttons.
+2. Filter Toolbar ("Apply a display filter..."): Yahan protocol ya IP filter
+   likhte hain (jaise `http`, `dns`, `tcp`).
+3. Packet List Pane (Top): Har captured packet ki ek row (No., Time, Source IP,
+   Destination IP, Protocol, Length, Info).
+4. Packet Details Pane (Middle): Selected packet ke layers (Frame, Ethernet II,
+   IPv4, TCP/UDP, HTTP).
+5. Packet Bytes Pane (Bottom): Packet ka raw hexadecimal aur ASCII data.
+6. Status Bar: Total packets captured aur displayed count.
+
+--- 4.2 & 4.3 Live Network Data Capture & Analyze Kaise Karein ---
+Step 1: Wireshark open karo.
+Step 2: Welcome screen par aapko network interfaces dikhenge (jaise `Wi-Fi`,
+        `Ethernet`, `Adapter for loopback traffic capture`).
+        Jis interface ke aage wave line hil rahi ho (e.g., **Wi-Fi**), us par
+        **double-click** karo.
+Step 3: Live packets capture hona shuru ho jayenge!
+        Apne browser me koi bhi website kholo (taaki traffic generate ho).
+Step 4: 5-10 seconds baad upar red colour ke **Stop** button (square icon)
+        par click karo.
+Step 5: Upar wali list me se kisi bhi ek packet par click karo -> neeche
+        Middle pane me uske arrows (`>`) expand karke **Source IP, Destination IP,
+        Source Port, Destination Port** dekho.
+        Iska screenshot le lo!
+
+--- 4.4 Display Filters Lagana ---
+Step 1: Filter toolbar box ("Apply a display filter...") par click karo.
+Step 2: Type karo `http` (ya `dns` ya `tcp`) aur **Enter** dabao.
+        Ab sirf usi protocol ke packets dikhenge!
+Step 3: Kuch useful filters try karo:
+        - `http`            -> Sirf HTTP packets dikhayega
+        - `dns`             -> Sirf DNS queries dikhayega
+        - `icmp`            -> Sirf Ping packets dikhayega
+        - `ip.addr == 8.8.8.8` -> Sirf specific IP ke packets dikhayega
+        Filtered result ka screenshot le lo!
+
+--------------------------------------------------------------------
+PART 2: SNIFFING HTTP LOGIN PASSWORD USING WIRESHARK (QUESTION b)
+--------------------------------------------------------------------
+Is demo me hum dekhenge ki agar koi website HTTPS (encrypted) ke bajay
+normal **HTTP** (unencrypted) use kare, toh login password plaintext me
+kaise dikh jata hai!
+
+Step 1: Wireshark open karo aur apna active interface (jaise **Wi-Fi**)
+        double-click karke **Capture Start** karo.
+
+Step 2: Browser open karo aur manual wali HTTP test website kholo:
+          http://www.techpanda.org/
+        (Note: Agar `http://www.techpanda.org/` kabhi down ho ya HTTPS par
+         redirect kare, toh aap demo ke liye ye safe HTTP test login site
+         bhi use kar sakte ho: `http://testphp.vulnweb.com/login.php`.)
+        - Manual ke hisaab se `http://www.techpanda.org/` par jao:
+          * Email / Login: `admin@google.com`
+          * Password:      `Password2010`
+          * **Submit** button par click karo (sirf demo purpose ke liye).
+
+Step 3: Wapis Wireshark window par aao aur Red **Stop** button dabakar
+        live capture band karo.
+
+Step 4: Filter toolbar me type karo:
+          http
+        aur **Enter** dabao.
+
+Step 5: Packet List pane me **`POST /index.php HTTP/1.1`** (ya `POST /login...`)
+        wala packet dhoondho aur us par click karo.
+
+Step 6: Neeche Packet Details pane (Middle) me sabse neeche wali line expand
+        karo:
+          **`HTML Form URL Encoded: application/x-www-form-urlencoded`**
+          (ya `Line-based text data: application/x-www-form-urlencoded`)
+        Uske andar aapko plain text me likha hua dikh jayega:
+          `email=admin@google.com&password=Password2010&remember_me=Remember+me`
+
+        (Bonus Easy Trick: `POST` packet par right-click -> **Follow** ->
+         **HTTP Stream** karne par bhi poora username aur password ek saaf
+         window me dikh jata hai!)
+
+Step 7: Is screen ka screenshot le lo — yahi aapke practical report ka main
+        output hai!
+
+--------------------------------------------------------------------
+CONCLUSION (FOR JOURNAL / VIVA):
+--------------------------------------------------------------------
+HTTP protocol data ko plain text me bhejta hai, isliye Wireshark jaisa
+packet sniffer login ID aur password easily read kar sakta hai. Isse bachne
+ke liye websites par hamesha **HTTPS (SSL/TLS encryption)** use karna
+zaroori hai.
+====================================================================

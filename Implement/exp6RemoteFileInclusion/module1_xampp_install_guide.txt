@@ -1,0 +1,69 @@
+====================================================================
+EXPERIMENT 6 - GUIDE 1: XAMPP DOWNLOAD & INSTALLATION GUIDE (EASY)
+====================================================================
+
+XAMPP KYA HAI?
+XAMPP ek free local server package hai jo aapke Windows laptop par
+Apache (Web Server), MySQL/MariaDB (Database), aur PHP ek click me
+install kar deta hai — taaki aap `.php` files ko `localhost` par chala
+sako.
+
+--------------------------------------------------------------------
+STEP 1: DOWNLOAD XAMPP
+--------------------------------------------------------------------
+1. Browser open karo aur jao:
+     https://www.apachefriends.org/index.html
+   (Ya direct download page: https://www.apachefriends.org/download.html)
+2. **XAMPP for Windows** par click karo (PHP 8.0 / 8.1 / 8.2 wala
+   latest installer download ho jayega — DVWA ke liye PHP 8.0/8.1/8.2
+   sab chal jata hai).
+
+--------------------------------------------------------------------
+STEP 2: INSTALL XAMPP
+--------------------------------------------------------------------
+1. Downloaded `xampp-windows-x64-...-installer.exe` par **Right-Click ->
+   Run as administrator** karo.
+2. Agar User Account Control (UAC) warning aaye -> **OK** dabao.
+3. Setup Wizard me:
+   - **Next** par click karo.
+   - Select Components screen: Default sab ticked rehne do (Apache,
+     MySQL, PHP, phpMyAdmin zaroori hain) -> **Next**.
+   - **Installation folder**: Default **`C:\xampp`** hi rehne do!
+     (Important: `C:\Program Files` me mat daalna warna permission
+     issues aate hain.) -> **Next**.
+   - Language: English -> **Next** -> **Next** (uncheck "Learn more" if asked).
+4. Installation complete hone par "Do you want to start the Control Panel
+   now?" ticked rehne do -> **Finish**!
+
+--------------------------------------------------------------------
+STEP 3: START APACHE & MYSQL (FIRST TEST)
+--------------------------------------------------------------------
+1. **XAMPP Control Panel** khul jayega (agar nahi khule toh Start menu
+   me `XAMPP Control Panel` search karke open karo).
+2. **Apache** ke aage **Start** button par click karo.
+   - Thodi der me `Apache` green ho jayega aur Port(s) me `80, 443` dikhega.
+3. **MySQL** ke aage **Start** button par click karo.
+   - `MySQL` green ho jayega aur Port(s) me **`3306`** dikhega.
+   - (NOTE: Ye port number yaad rakhna! Normally `3306` hota hai. Agar
+     aapke PC par `3306` busy ho aur port `3307` ya `3309` dikhe, toh
+     aage `login.php` aur DVWA `config.inc.php` me bhi wahi port likhna!)
+
+4. Test karo:
+   - Browser kholo aur address bar me type karo:
+       http://localhost/dashboard/
+   - Agar XAMPP Welcome page khul gaya, toh XAMPP 100% sahi chal raha hai!
+   - Database panel dekhne ke liye:
+       http://localhost/phpmyadmin/
+
+--------------------------------------------------------------------
+STEP 4: XAMPP SHELL USE KARNA (MYSQL COMMAND LINE KE LIYE)
+--------------------------------------------------------------------
+1. XAMPP Control Panel me right side par **Shell** button par click karo.
+2. Ek black command window khulegi (`C:\xampp>`).
+3. MySQL open karne ke liye type karo:
+     mysql -u root
+   aur Enter dabao.
+4. Agar `MariaDB [(none)]>` dikh gaya, toh aap MySQL console ke andar
+   aa gaye ho!
+   - Bahar nikalne ke liye type karo: `exit`
+====================================================================

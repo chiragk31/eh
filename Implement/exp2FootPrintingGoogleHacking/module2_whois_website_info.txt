@@ -1,0 +1,75 @@
+http://whois.domaintools.com
+https://www.whois.com/whois/
+https://lookup.icann.org/
+
+
+AIM:
+Kisi bhi website/domain ke baare me public registration details nikalna —
+jaise website kisne register ki hai, kab bani, kab expire hogi, uska
+IP address kya hai, server kahan hosted hai, aur contact/name server details.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------
+
+--------------------------------------------------------------------
+TIP (AGAR DATA "REDACTED FOR PRIVACY" DIKHE TOH):
+--------------------------------------------------------------------
+Aajkal GDPR rules ki wajah se kai websites apna phone/email/name hide
+("REDACTED FOR PRIVACY") rakhti hain. Aise case me:
+- Jo details visible hain (Created Date, Expiry Date, Registrar, Name Servers,
+  IP Address, Location) unhe note karo.
+- Saath hi manual ka reference example `siescoms.edu` (ya `indiana.edu` /
+  `bvimit.co.in`) try karke compare kar sakte ho.
+
+--------------------------------------------------------------------
+WHAT YOU LEARNED (FOR VIVA / CONCLUSION):
+--------------------------------------------------------------------
+WHOIS ek public database lookup protocol hai jo batata hai ki kisi domain ka
+owner kaun hai, hosting provider kaun hai, aur domain kab register/expire
+hota hai. Security testing me ye passive footprinting ka important part hai.
+====================================================================

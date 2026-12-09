@@ -1,0 +1,232 @@
+
+EXPERIMENT 2 - MODULE 1: FOOTPRINTING USING GOOGLE HACKING
+
+
+
+
+
+Q1. Find pages containing SIESCOMS and MCA.
+    Type in Google:
+      SIESCOMS MCA
+    (Ya explicitly: SIESCOMS AND MCA)
+     ("SIESCOMS" aur "MCA") 
+
+Q2. Find pages containing Paints saffron OR green OR White.
+    Type in Google:
+      Paints saffron OR green OR White
+    (Note: OR hamesha CAPITAL letters me likhna hai!)
+    Kya hoga: Aise pages dikhenge jinme "Paints" ke sath saffron, green,
+              ya white me se koi bhi ek word ho.
+
+Q3. Find the exact phrase 'City of Joy'.
+    Type in Google:
+      "City of Joy"
+    Kya hoga: Double quotes (" ") lagane se Google exact wahi 3 words usi
+              order me dhoondhta hai (Kolkata ke baare me results aayenge).
+
+Q4. Find pages that have Ethical but not Hacking.
+    Type in Google:
+      Ethical -Hacking
+    (Note: "Ethical" ke baad space, fir minus sign `-` bina space ke `Hacking`)
+    Kya hoga: "Ethical" wale pages aayenge, lekin jinme "Hacking" word hai wo
+              remove ho jayenge.
+
+Q5. Display glossary about cyberlaw.
+    Type in Google:
+      cyberlaw ~glossary
+    (Manual ke hisaab se `~` operator synonyms/related words dhoondhta hai.
+     Note: Google ne `~` operator ab retire kar diya hai, toh modern Google
+     me simple `cyberlaw glossary` bhi same kaam karta hai. Journal me dono
+     likh sakte ho: `cyberlaw ~glossary`.)
+
+Q6. Display all forms of the term Sum-of-Numbers.
+    Type in Google:
+      Sum-of-Numbers
+    Kya hoga: Hyphen (-) lagane se Google is term ke sabhi forms search karta hai
+              (jaise "Sum of Numbers", "Sum-of-Numbers", "SumofNumbers").
+
+Q7. Display definition of terrorism.
+    Type in Google:
+      define:terrorism
+    Kya hoga: Google seedha "terrorism" word ki dictionary definition dikha dega.
+
+--------------------------------------------------------------------
+--- B. CALCULATOR ---
+
+Q1. Calculate 105-100*20.
+    Type in Google:
+      105-100*20
+    Kya hoga: Google built-in calculator kholega aur BODMAS rule se answer
+              dikhayega: -1895.
+
+Q2. Find out 35% of 68.
+    Type in Google:
+      35% of 68
+    Kya hoga: Google calculator answer dikhayega: 23.8.
+
+Q3. Convert 100meters to feet.
+    Type in Google:
+      100 meters in feet
+    (Ya: 100 meters to feet)
+    Kya hoga: Google unit converter dikhayega: 328.084 feet (approx).
+
+--------------------------------------------------------------------
+--- C. RESTRICTIVE SEARCH ---
+
+Q1. Book flights from Mum to Del.
+    Type in Google:
+      mum del
+    (Ya: flights from Mumbai to Delhi / BOM DEL)
+    Kya hoga: Manual me airport codes (`sfo bos` ki tarah `mum del` ya `bom del`)
+              use karke Google seedha Mumbai se Delhi ki flights dikhata hai.
+              (Note: Mumbai ka official airport code BOM hai, toh `bom del`
+              best results deta hai.)
+
+Q2. Search for information on Diwali gathered by the Indian Govt site - india.gov.in.
+    Type in Google:
+      Diwali site:india.gov.in
+    Kya hoga: Google sirf `india.gov.in` website ke andar Diwali se related
+              pages dikhayega.
+
+Q3. Search for Bill Gates articles mentioning pirates written in 2010-2020.
+    Type in Google:
+      Bill Gates pirates 2010..2020
+    (Note: Do dots `..` bina space ke number range ke liye use hote hain.)
+    Kya hoga: 2010 se 2020 ke beech ke number/year range wale articles milenge.
+
+Q4. Find the Form 16: ITR in PDF format.
+    Type in Google:
+      Form 16 ITR filetype:pdf
+    Kya hoga: Sirf `.pdf` files dikhengi jo Form 16 ITR se related hain.
+              (Aap `ext:pdf` bhi use kar sakte ho.)
+
+Q5. Find pages that link to amazon.in website.
+    Type in Google:
+      link:amazon.in
+    (Note: Manual me `link:` operator diya hai, lekin Google ne `link:`
+     operator ko officially deprecate/band kar diya hai. Practical journal
+     me `link:amazon.in` likhna hai; agar Google empty ya normal results de toh
+     alternative ke taur par `"amazon.in" -site:amazon.in` try kar sakte ho
+     toh wo pages dikhenge jinhone amazon.in ko mention/link kiya hai.)
+
+--------------------------------------------------------------------
+--- D. SPECIALIZED INFORMATION QUERIES ---
+
+Q1. Show Chanakya book-related information.
+    Type in Google:
+      book Chanakya
+    (Note: `book` ke baad colon `:` nahi lagana hai, jaisa manual me bataya hai.)
+
+Q2. Define anarchy what is monopoly.
+    Type in Google:
+      define anarchy what is monopoly
+    (Note: `define` aur `what is` ke baad colon `:` nahi lagana hai.)
+
+Q3. Search for information about Hacker movie.
+    Type in Google:
+      movie: Hacker
+    (Ya: movie:Hacker)
+    Kya hoga: "Hacker" movie ke reviews, details aur cast dikhega.
+
+Q4. Find TCS current stock price.
+    Type in Google:
+      stocks: TCS
+    (Ya: stocks:tcs)
+    Kya hoga: Tata Consultancy Services (TCS) ka current NSE/BSE stock chart
+              aur price dikhega.
+
+Q5. Show the current weather of Mumbai.
+    Type in Google:
+      weather Mumbai
+    (Note: `weather` ke baad colon `:` nahi lagana hai.)
+    Kya hoga: Mumbai ka live temperature, humidity aur forecast dikhega.
+
+--------------------------------------------------------------------
+--- E. EXAMPLES OF OPERATORS (TRY EACH ONE IN GOOGLE) ---
+
+1. cache:
+   Example: cache:www.irs.gov  (ya cache:siescoms.edu)
+   Use: Website ka Google me saved purana (cached) version dekhne ke liye.
+   (Note: Google ne 2024 me `cache:` feature band kar diya hai; ab iske liye
+    Wayback Machine / web.archive.org use hota hai — Module 3 me dekho!)
+
+2. info:
+   Example: info:www.theonion.com  (ya info:bvimit.co.in)
+   Use: Kisi website ke baare me Google ki stored basic info dekhne ke liye.
+
+3. related:
+   Example: related:www.amazon.in
+   Use: Di gayi website ke jaisi similar websites dhoondhne ke liye.
+
+4. allinanchor:
+   Example: allinanchor:ethical hacking tutorial
+   Use: Aise pages jinke incoming link text (anchor text) me ye SARE words hon.
+
+5. inanchor:
+   Example: cyber security inanchor:tutorial
+   Use: Link ke anchor text me specific word ("tutorial") hona chahiye.
+
+6. allintext:
+   Example: allintext:cyber security india 2026
+   Use: Page ke body text me ye SARE words hone chahiye.
+
+7. intext:
+   Example: Python keylogger intext:pynput
+   Use: Page ke text me "pynput" word zaroor aana chahiye.
+
+8. allintitle:
+   Example: allintitle:Google Advanced Operators
+   Use: Page ke browser TITLE me ye SARE words hone chahiye.
+
+9. intitle:
+   Example: ethical hacking intitle:notes
+   Use: Page ke title me "notes" word hona chahiye.
+   Security Dork Example (Table 2-1 se): "intitle:index of" passwd
+   (Ye aise open directories dikhata hai jisme directory browsing ON ho.)
+
+10. allinurl:
+    Example: allinurl:admin login
+    Use: Page ke URL (web address) me "admin" aur "login" dono words hon.
+
+11. inurl:
+    Example: university inurl:login
+    Use: Page ke URL me "login" word hona chahiye.
+
+--------------------------------------------------------------------
+--- F. RESTRICT SEARCH TO GOOGLE GROUPS ---
+(Iske liye https://groups.google.com par jao ya Google me try karo)
+
+1. author:
+   Example: flying author:Hamish author:Reid
+   Use: Kisi specific author ke messages/posts dhoondhne ke liye.
+
+2. group:
+   Example: security group:comp.security.misc
+   Use: Kisi specific newsgroup/forum ke andar search karne ke liye.
+
+3. insubject:
+   Example: insubject:"ethical hacking"
+   Use: Subject line me exact words wale posts dhoondhne ke liye.
+
+
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------
+--- G. RESTRICT SEARCH TO GOOGLE NEWS ---
+(Iske liye https://news.google.com par jao)
+
+1. location:
+   Example: cybercrime location:india
+   Use: Specific country/city ke news sources se news dekhne ke liye.
+
+2. source:
+   Example: cybersecurity source:the_hindu
+   Use: Specific newspaper/news channel ke articles dekhne ke liye.
+
+
